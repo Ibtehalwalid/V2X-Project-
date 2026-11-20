@@ -75,7 +75,6 @@ X_validation = X_validation.drop(columns=DROP_COLUMNS)
 X_test = X_test.drop(columns=DROP_COLUMNS)
 
 
-
 # ==========================================
 # Feature Extraction
 # ==========================================
@@ -120,7 +119,6 @@ print([
 print("Training:", X_train.shape)
 print("Validation:", X_validation.shape)
 print("Testing:", X_test.shape)
-
 
 
 print("\n===== FEATURES AFTER EXCLUSION =====")
@@ -350,7 +348,6 @@ else:
 print("\nCorrelation threshold:", correlation_threshold)
 
 
-
 # ==========================================
 # 16. Feature Set Evaluation
 # ==========================================
@@ -389,11 +386,11 @@ for set_name, selected_features in feature_sets.items():
         n_jobs=-1
     )
 
-    # Train model
-    model.fit(X_train_selected, y_train)
+# Train model
+model.fit(X_train_selected, y_train)
 
-    # Predict validation data
-    y_pred = model.predict(X_validation_selected)
+# Predict validation data
+y_pred = model.predict(X_validation_selected)
 y_prob = model.predict_proba(X_validation_selected)[:, 1]
 
 # ===== THRESHOLD EVALUATION =====
@@ -446,20 +443,20 @@ for threshold in [0.1, 0.2, 0.3, 0.4, 0.5]:
 
     # Save results
     evaluation_results.append({
-    "Feature Set": set_name,
-    "Number of Features": len(selected_features),
-    "Accuracy": accuracy,
-    "Precision": precision,
-    "Recall": recall,
-    "F1-Score": f1,
-    "FPR": fpr,
-    "ROC-AUC": roc_auc,
-    "TN": tn,
-    "FP": fp,
-    "FN": fn,
-    "TP": tp,
-    "Predicted Sybil": int((y_pred == 1).sum())
-})
+        "Feature Set": set_name,
+        "Number of Features": len(selected_features),
+        "Accuracy": accuracy,
+        "Precision": precision,
+        "Recall": recall,
+        "F1-Score": f1,
+        "FPR": fpr,
+        "ROC-AUC": roc_auc,
+        "TN": tn,
+        "FP": fp,
+        "FN": fn,
+        "TP": tp,
+        "Predicted Sybil": int((y_pred == 1).sum())
+    })
 
 # Display comparison results
 evaluation_df = pd.DataFrame(evaluation_results)
